@@ -88,9 +88,7 @@ export class AudioEngine {
     maxRate: number,
     position?: number,
   ): number {
-    const pitchValue = this._pitchMode === "position" && position !== undefined
-      ? position
-      : value
+    const pitchValue = this._pitchMode === "position" && position !== undefined ? position : value
 
     // 선형 보간
     const rate = minRate + (pitchValue / maxValue) * (maxRate - minRate)
@@ -123,8 +121,8 @@ export class AudioEngine {
     const bufferDuration = this.audioBuffer!.duration
 
     // 랜덤 시작 위치 (전체의 10% ~ 90% 사이)
-    const startOffset = (bufferDuration * 0.1) +
-      Math.random() * (bufferDuration * 0.8 - grainDuration)
+    const startOffset =
+      bufferDuration * 0.1 + Math.random() * (bufferDuration * 0.8 - grainDuration)
 
     const now = ctx.currentTime
 
@@ -158,7 +156,7 @@ export class AudioEngine {
     if (this.currentSource) {
       try {
         this.currentSource.stop()
-      } catch (_e) {
+      } catch {
         // Ignore if already stopped
       }
       this.currentSource = null
@@ -216,7 +214,7 @@ export class AudioEngine {
   dispose(): void {
     this.stopCurrentSound()
     if (this.audioContext) {
-      this.audioContext.close()
+      void this.audioContext.close()
       this.audioContext = null
     }
     this.audioBuffer = null

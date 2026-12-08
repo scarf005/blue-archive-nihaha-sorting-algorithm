@@ -1,9 +1,7 @@
 <template>
   <div v-if="visible" class="stats-overlay">
     <div class="stats-content">
-      <div class="stats-line">
-        {{ timeComplexity }} | {{ arrayLength }} segments
-      </div>
+      <div class="stats-line">{{ timeComplexity }} | {{ arrayLength }} segments</div>
       <div class="stats-line">Comparisons: {{ stats.comparisons }}</div>
       <div class="stats-line">Array Accesses: {{ stats.arrayAccesses }}</div>
       <div class="stats-line">Swaps: {{ stats.swaps }}</div>
@@ -34,16 +32,14 @@ const padLength = computed(() => props.arrayLength.toString().length)
 
 const comparingStr = computed(() =>
   props.comparing.length > 0
-    ? props.comparing.map((i) => i.toString().padStart(padLength.value, "0"))
-      .join(", ")
-    : "0".padStart(padLength.value, "0")
+    ? props.comparing.map((i) => i.toString().padStart(padLength.value, "0")).join(", ")
+    : "0".padStart(padLength.value, "0"),
 )
 
 const swappingStr = computed(() =>
   props.swapping.length > 0
-    ? props.swapping.map((i) => i.toString().padStart(padLength.value, "0"))
-      .join(", ")
-    : "0".padStart(padLength.value, "0")
+    ? props.swapping.map((i) => i.toString().padStart(padLength.value, "0")).join(", ")
+    : "0".padStart(padLength.value, "0"),
 )
 </script>
 

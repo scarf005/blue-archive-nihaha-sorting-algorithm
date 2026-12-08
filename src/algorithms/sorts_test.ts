@@ -4,10 +4,7 @@ import * as sorts from "./sorts.ts"
 import type { SortState } from "./types.ts"
 
 // Helper to run a sorting algorithm and return the final sorted array
-function runSort(
-  sortFn: (arr: number[]) => Generator<SortState>,
-  arr: number[],
-): number[] {
+function runSort(sortFn: (arr: number[]) => Generator<SortState>, arr: number[]): number[] {
   const generator = sortFn(arr)
   let result = generator.next()
   while (!result.done) {
@@ -80,21 +77,13 @@ for (const { name, fn } of sortingAlgorithms) {
     const arr = Array.from({ length: 10 }, (_, i) => i)
     const sorted = runSort(fn, [...arr])
     assertEquals(isSorted(sorted), true, `${name} failed with sorted array`)
-    assertEquals(
-      sorted,
-      arr,
-      `${name} modified already sorted array incorrectly`,
-    )
+    assertEquals(sorted, arr, `${name} modified already sorted array incorrectly`)
   })
 
   test(`${name} - sorts reversed array`, () => {
     const arr = generateReversedArray(10)
     const sorted = runSort(fn, [...arr])
-    assertEquals(
-      isSorted(sorted),
-      true,
-      `${name} failed to sort reversed array`,
-    )
+    assertEquals(isSorted(sorted), true, `${name} failed to sort reversed array`)
   })
 
   test(`${name} - sorts array with duplicates`, () => {
@@ -124,11 +113,7 @@ for (const { name, fn } of sortingAlgorithms) {
   test(`${name} - nearly sorted array`, () => {
     const arr = generateNearlySortedArray(15)
     const sorted = runSort(fn, [...arr])
-    assertEquals(
-      isSorted(sorted),
-      true,
-      `${name} failed with nearly sorted array`,
-    )
+    assertEquals(isSorted(sorted), true, `${name} failed with nearly sorted array`)
   })
 }
 
@@ -142,16 +127,8 @@ test("Merge Sort - yields proper state structure", () => {
   assertExists(state.array, "State should have array")
   assertExists(state.comparing, "State should have comparing")
   assertExists(state.swapping, "State should have swapping")
-  assertEquals(
-    typeof state.comparisons,
-    "number",
-    "State should have comparisons count",
-  )
-  assertEquals(
-    typeof state.arrayAccesses,
-    "number",
-    "State should have arrayAccesses count",
-  )
+  assertEquals(typeof state.comparisons, "number", "State should have comparisons count")
+  assertEquals(typeof state.arrayAccesses, "number", "State should have arrayAccesses count")
   assertEquals(typeof state.swaps, "number", "State should have swaps count")
 })
 
@@ -172,11 +149,7 @@ test("Quick Sort - tracks stats correctly", () => {
         true,
         "Comparisons should not decrease",
       )
-      assertEquals(
-        result.value.swaps >= lastSwaps,
-        true,
-        "Swaps should not decrease",
-      )
+      assertEquals(result.value.swaps >= lastSwaps, true, "Swaps should not decrease")
       lastComparisons = result.value.comparisons
       lastSwaps = result.value.swaps
     }
@@ -192,11 +165,7 @@ test("Bitonic Sort - works with power of 2 sizes", () => {
   for (const size of [2, 4, 8, 16, 32]) {
     const arr = generateRandomArray(size)
     const sorted = runSort(sorts.bitonicSort, [...arr])
-    assertEquals(
-      isSorted(sorted),
-      true,
-      `Bitonic Sort failed with size ${size}`,
-    )
+    assertEquals(isSorted(sorted), true, `Bitonic Sort failed with size ${size}`)
   }
 })
 

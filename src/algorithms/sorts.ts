@@ -48,7 +48,9 @@ function* merge(
   const rightArr = arr.slice(mid + 1, right + 1)
   stats.arrayAccesses += leftArr.length + rightArr.length
 
-  let i = 0, j = 0, k = left
+  let i = 0,
+    j = 0,
+    k = left
 
   while (i < leftArr.length && j < rightArr.length) {
     stats.comparisons++
@@ -533,7 +535,7 @@ function* bitonicMerge(
       stats.comparisons++
       stats.arrayAccesses += 2
       yield* yieldState(arr, [i, i + k], [], stats)
-      if ((arr[i] > arr[i + k]) === dir) {
+      if (arr[i] > arr[i + k] === dir) {
         ;[arr[i], arr[i + k]] = [arr[i + k], arr[i]]
         stats.arrayAccesses += 4
         stats.swaps++
@@ -627,8 +629,8 @@ function* countingSortByDigit(
   stats: { comparisons: number; arrayAccesses: number; swaps: number },
 ): SortGenerator {
   const n = arr.length
-  const output = new Array(n)
-  const count = new Array(10).fill(0)
+  const output = Array.from<number>({ length: n })
+  const count = Array.from({ length: 10 }, () => 0)
 
   for (let i = 0; i < n; i++) {
     const digit = Math.floor(arr[i] / exp) % 10
@@ -697,13 +699,7 @@ function* msdRadixSortHelper(
   let pos = left
   for (let i = 0; i < 10; i++) {
     if (buckets[i].length > 1) {
-      yield* msdRadixSortHelper(
-        arr,
-        pos,
-        pos + buckets[i].length - 1,
-        digit - 1,
-        stats,
-      )
+      yield* msdRadixSortHelper(arr, pos, pos + buckets[i].length - 1, digit - 1, stats)
     }
     pos += buckets[i].length
   }
@@ -773,8 +769,8 @@ export function* countingSort(arr: number[]): SortGenerator {
   stats.arrayAccesses += arr.length * 2
   const range = max - min + 1
 
-  const count = new Array(range).fill(0)
-  const output = new Array(n)
+  const count = Array.from({ length: range }, () => 0)
+  const output = Array.from<number>({ length: n })
 
   for (let i = 0; i < n; i++) {
     stats.arrayAccesses++
