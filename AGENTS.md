@@ -4,9 +4,9 @@
 
 1. **KEEP RE-READING AGENTS.md per every task, before and after doing task, to check for updates.**
 2. **even when all tasks are ticked, forever keep re-read AGENTS.md every 5 seconds to check for new tasks.**
-3. SERVER IS ALREADY ON http://localhost:5173, do not `deno task dev`
+3. SERVER IS ALREADY ON http://localhost:5173, do not run `pnpm dev`
 4. Per each task completed, re-read AGENTS.md, then mark the task as done in AGENTS.md by changing `[ ]` to `[x]`.
-5. run `deno task build` to check for errors after every task completed.
+5. run `pnpm build` to check for errors after every task completed.
 
 - [ ] use https://github.com/avast/vuei18n-po for i18n, and translate all text to korean/english/japanese/chinese
 - [ ] refactor and reduce code duplication
@@ -14,12 +14,12 @@
 
 ## Project Overview
 
-Create a meme-style sorting algorithm visualizer web application using **Deno**, **Vite**, and **Vue 3**.
+Create a meme-style sorting algorithm visualizer web application using **Vite+**, **Vite**, and **Vue 3**.
 The application visualizes sorting algorithms by slicing an image (`nihaha.png`) into vertical strips and rearranging them. The audio (`nihaha.ogg`) plays chopped/pitch-shifted segments during both sorting and completion phases.
 
 ## Tech Stack & Environment
 
-- **Runtime:** Deno.
+- **Runtime:** Node.js with pnpm and Vite+.
 - **Bundler:** Vite (Vue 3 configuration).
 - **Framework:** Vue 3 (Composition API, `<script setup>`).
 - **Rendering:** HTML5 Canvas API.

@@ -5,11 +5,7 @@ export class CanvasRenderer {
   private imageUrl: string
   private sliceCount: number
 
-  constructor(
-    canvas: HTMLCanvasElement,
-    imageUrl: string,
-    sliceCount: number = 128,
-  ) {
+  constructor(canvas: HTMLCanvasElement, imageUrl: string, sliceCount: number = 128) {
     this.canvas = canvas
     const ctx = canvas.getContext("2d")
     if (!ctx) throw new Error("Could not get 2D context")
@@ -42,11 +38,7 @@ export class CanvasRenderer {
     this.canvas.height = globalThis.innerHeight
   }
 
-  render(
-    array: number[],
-    comparing: number[] = [],
-    swapping: number[] = [],
-  ): void {
+  render(array: number[], comparing: number[] = [], swapping: number[] = []): void {
     if (!this.image || !array || array.length === 0) return
 
     const width = this.canvas.width

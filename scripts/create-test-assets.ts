@@ -1,5 +1,4 @@
-#!/usr/bin/env -S deno run --allow-write --allow-read
-/// <reference lib="deno.ns" />
+import { writeFile } from "node:fs/promises"
 
 /**
  * Create a simple gradient test image as a placeholder for nihaha.png
@@ -60,13 +59,11 @@ const html = `<!DOCTYPE html>
 `
 
 // Write the HTML file
-await Deno.writeTextFile("generate-test-image.html", html)
+await writeFile("generate-test-image.html", html)
 
 console.log("\nHTML generator created: generate-test-image.html")
 console.log("\nTo create the test image:")
 console.log("1. Open generate-test-image.html in a web browser")
 console.log("2. The image will be automatically downloaded as nihaha.png")
 console.log("3. Move nihaha.png to public/assets/")
-console.log(
-  "\nFor audio, you can use any .ogg file and rename it to nihaha.ogg",
-)
+console.log("\nFor audio, you can use any .ogg file and rename it to nihaha.ogg")

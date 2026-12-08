@@ -45,8 +45,8 @@ let completionDuration = 0
 let transitionTimeoutId: number | null = null
 
 // Get current algorithm
-const currentAlgorithm = computed(() =>
-  algorithms.find((a) => a.id === config.algorithmId.value) || algorithms[0]
+const currentAlgorithm = computed(
+  () => algorithms.find((a) => a.id === config.algorithmId.value) || algorithms[0],
 )
 
 // Get optimal slice count based on algorithm complexity
@@ -91,8 +91,7 @@ const startUnsortingPhase = (): void => {
   currentPhase = Phase.UNSORTING
 
   // 1. Update Algorithm Label immediately
-  currentAlgorithmLabel.value =
-    `${currentAlgorithm.value.nameKorean} (${currentAlgorithm.value.name})`
+  currentAlgorithmLabel.value = `${currentAlgorithm.value.nameKorean} (${currentAlgorithm.value.name})`
 
   // 2. Initialize Array with new size (Sorted state 0..N)
   const count = optimalSliceCount.value
@@ -150,9 +149,7 @@ const moveToNextAlgorithm = (): void => {
     startUnsortingPhase()
   } else {
     // Next algorithm
-    const currentIndex = algorithms.findIndex((a) =>
-      a.id === config.algorithmId.value
-    )
+    const currentIndex = algorithms.findIndex((a) => a.id === config.algorithmId.value)
     const nextIndex = (currentIndex + 1) % algorithms.length
     config.algorithmId.value = algorithms[nextIndex].id
 
@@ -180,10 +177,7 @@ const animate = (timestamp: number): void => {
   // --- PHASE 1: UNSORTING (Shuffle Animation) ---
   if (currentPhase === Phase.UNSORTING && unsortGenerator) {
     // Shuffle can be faster than sorting
-    const stepsPerFrame = Math.max(
-      5,
-      Math.floor(config.speedMultiplier.value * 5),
-    )
+    const stepsPerFrame = Math.max(5, Math.floor(config.speedMultiplier.value * 5))
     let lastState = null
     let stepCount = 0
 
@@ -216,10 +210,7 @@ const animate = (timestamp: number): void => {
     }
   } // --- PHASE 2: SORTING ---
   else if (currentPhase === Phase.SORTING && sortGenerator) {
-    const stepsPerFrame = Math.max(
-      1,
-      Math.floor(config.speedMultiplier.value),
-    )
+    const stepsPerFrame = Math.max(1, Math.floor(config.speedMultiplier.value))
 
     let lastState = null
     let stepCount = 0
@@ -249,10 +240,7 @@ const animate = (timestamp: number): void => {
       comparingIndices.value = lastState.comparing
       swappingIndices.value = lastState.swapping
 
-      if (
-        audioEngine &&
-        (lastState.comparing.length > 0 || lastState.swapping.length > 0)
-      ) {
+      if (audioEngine && (lastState.comparing.length > 0 || lastState.swapping.length > 0)) {
         const indices = [...lastState.comparing, ...lastState.swapping]
         for (const idx of indices) {
           audioEngine.playChoppedSound(
@@ -272,7 +260,8 @@ const animate = (timestamp: number): void => {
 
     if (
       config.completionAudioMode.value === "chopped" &&
-      newSweepIndex > completionSweepIndex && audioEngine &&
+      newSweepIndex > completionSweepIndex &&
+      audioEngine &&
       newSweepIndex < currentArray.length
     ) {
       audioEngine.playChoppedSoundSubtle(
@@ -408,9 +397,7 @@ onMounted(async () => {
 
   if (audioEngine.isAudioBlocked()) {
     isPaused = true
-    console.log(
-      "[App] Audio blocked by browser, pausing until user interaction",
-    )
+    console.log("[App] Audio blocked by browser, pausing until user interaction")
   }
 
   const resumeAudio = async () => {
@@ -505,9 +492,8 @@ onUnmounted(() => {
           }
         }
       "
-      :title='menuVisible ? "Close menu (ESC)" : "Open menu (ESC)"'
-    >
-    </div>
+      :title="menuVisible ? 'Close menu (ESC)' : 'Open menu (ESC)'"
+    ></div>
 
     <Menu
       :visible="menuVisible"

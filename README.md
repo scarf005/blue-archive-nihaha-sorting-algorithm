@@ -8,28 +8,27 @@ NIHAHA sorting Algorithm은 2025년에 만든 Claude Sonnet 4.5 ssalmuk을 중�
 
 ## 기술 스택
 
-- **런타임**: Deno 2.x
+- **런타임**: Node.js, pnpm, Vite+
 - **프레임워크**: Vue 3
 - **번들러**: Vite
 
 ## 실행 방법
 
 ```sh
-# Deno 설치
-# 참고: https://deno.land/manual/getting_started/installation
-curl -fsSL https://deno.land/x/install/install.sh | sh
+# 의존성 설치
+pnpm install
 
 # 개발 서버 실행
-deno task dev
+pnpm dev
 
 # 빌드
-deno task build
+pnpm build
 
 # 빌드 결과 미리보기
-deno task serve
+pnpm preview
 
 # 테스트 실행
-deno test
+pnpm test
 ```
 
 ## 조작법

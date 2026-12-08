@@ -112,7 +112,7 @@ export function useConfig() {
   const replay = ref(initialConfig.replay)
 
   // Debounce both localStorage and URL updates to prevent desync
-  let saveTimeout: number | null = null
+  let saveTimeout: ReturnType<typeof setTimeout> | null = null
 
   const debouncedSaveConfig = () => {
     // Debounce ALL saves (both localStorage and URL) to prevent race conditions
@@ -132,10 +132,7 @@ export function useConfig() {
         pitchMode: pitchMode.value,
         replay: replay.value,
       }
-      console.log(
-        "[useConfig] Saving config with algorithmId:",
-        currentConfig.algorithmId,
-      )
+      console.log("[useConfig] Saving config with algorithmId:", currentConfig.algorithmId)
       saveToLocalStorage(currentConfig)
       updateURLParams(currentConfig)
       saveTimeout = null
