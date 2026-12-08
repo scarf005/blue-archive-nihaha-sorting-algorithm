@@ -1,8 +1,5 @@
-/// <reference lib="deno.ns" />
-import {
-  assertEquals,
-  assertExists,
-} from "https://deno.land/std@0.208.0/assert/mod.ts"
+import { assertEquals, assertExists } from "@std/assert"
+import { test } from "vite-plus/test"
 import * as sorts from "./sorts.ts"
 import type { SortState } from "./types.ts"
 
@@ -73,13 +70,13 @@ const sortingAlgorithms = [
 
 // Test each algorithm
 for (const { name, fn } of sortingAlgorithms) {
-  Deno.test(`${name} - sorts small random array`, () => {
+  test(`${name} - sorts small random array`, () => {
     const arr = generateRandomArray(10)
     const sorted = runSort(fn, [...arr])
     assertEquals(isSorted(sorted), true, `${name} failed to sort random array`)
   })
 
-  Deno.test(`${name} - sorts already sorted array`, () => {
+  test(`${name} - sorts already sorted array`, () => {
     const arr = Array.from({ length: 10 }, (_, i) => i)
     const sorted = runSort(fn, [...arr])
     assertEquals(isSorted(sorted), true, `${name} failed with sorted array`)
@@ -90,7 +87,7 @@ for (const { name, fn } of sortingAlgorithms) {
     )
   })
 
-  Deno.test(`${name} - sorts reversed array`, () => {
+  test(`${name} - sorts reversed array`, () => {
     const arr = generateReversedArray(10)
     const sorted = runSort(fn, [...arr])
     assertEquals(
@@ -100,31 +97,31 @@ for (const { name, fn } of sortingAlgorithms) {
     )
   })
 
-  Deno.test(`${name} - sorts array with duplicates`, () => {
+  test(`${name} - sorts array with duplicates`, () => {
     const arr = [5, 2, 8, 2, 9, 1, 5, 5, 3, 2]
     const sorted = runSort(fn, [...arr])
     assertEquals(isSorted(sorted), true, `${name} failed with duplicates`)
   })
 
-  Deno.test(`${name} - sorts single element array`, () => {
+  test(`${name} - sorts single element array`, () => {
     const arr = [42]
     const sorted = runSort(fn, [...arr])
     assertEquals(sorted, [42], `${name} failed with single element`)
   })
 
-  Deno.test(`${name} - sorts empty array`, () => {
+  test(`${name} - sorts empty array`, () => {
     const arr: number[] = []
     const sorted = runSort(fn, [...arr])
     assertEquals(sorted, [], `${name} failed with empty array`)
   })
 
-  Deno.test(`${name} - sorts two element array`, () => {
+  test(`${name} - sorts two element array`, () => {
     const arr = [2, 1]
     const sorted = runSort(fn, [...arr])
     assertEquals(sorted, [1, 2], `${name} failed with two elements`)
   })
 
-  Deno.test(`${name} - nearly sorted array`, () => {
+  test(`${name} - nearly sorted array`, () => {
     const arr = generateNearlySortedArray(15)
     const sorted = runSort(fn, [...arr])
     assertEquals(
@@ -136,7 +133,7 @@ for (const { name, fn } of sortingAlgorithms) {
 }
 
 // Test that algorithms yield proper state structure
-Deno.test("Merge Sort - yields proper state structure", () => {
+test("Merge Sort - yields proper state structure", () => {
   const arr = [3, 1, 4, 1, 5, 9, 2, 6]
   const generator = sorts.mergeSort([...arr])
   const state = generator.next().value as SortState
@@ -159,7 +156,7 @@ Deno.test("Merge Sort - yields proper state structure", () => {
 })
 
 // Test stats tracking
-Deno.test("Quick Sort - tracks stats correctly", () => {
+test("Quick Sort - tracks stats correctly", () => {
   const arr = [5, 2, 8, 1, 9]
   const generator = sorts.quickSort([...arr])
 
@@ -191,7 +188,7 @@ Deno.test("Quick Sort - tracks stats correctly", () => {
 })
 
 // Test that Bitonic Sort works with power-of-2 arrays
-Deno.test("Bitonic Sort - works with power of 2 sizes", () => {
+test("Bitonic Sort - works with power of 2 sizes", () => {
   for (const size of [2, 4, 8, 16, 32]) {
     const arr = generateRandomArray(size)
     const sorted = runSort(sorts.bitonicSort, [...arr])
@@ -204,7 +201,7 @@ Deno.test("Bitonic Sort - works with power of 2 sizes", () => {
 })
 
 // Performance comparison test (not a strict test, just logs)
-Deno.test("Performance comparison - small array", () => {
+test("Performance comparison - small array", () => {
   const testSize = 20
   const arr = generateRandomArray(testSize)
 
